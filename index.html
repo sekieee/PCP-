@@ -44,7 +44,33 @@
   <input type="password"; id="key">
     </code>
 
-  <button><send onclick="senddata()">送信</button>
-  
+  <button id="submit"; onclick="senddata()">送信</button>
+
+  <script>
+    function senddata() {
+      const url="https://script.google.com/u/0/home/projects/1lv2cuO5O5z-eScBtpHA-4D0DG_cMDymtV5CQId2tTYrV1seelq6vcDhw/edit";
+      const number = document.getElmentById("number").value;
+      const name = document.getElementById("name").value;
+      const key = document.getElementById("key").value;
+      const result = document.getElementById("result").value;
+      const submit = document.getElementById("submit").value;
+
+      if(!key && !name && !number)
+      {
+        submit.disabled = true;
+    }
+
+      fetch(url, {
+        method: "POST" , body: JSON.stringly({key: key, number: number, name: name})
+      }
+      .then(data => {
+        resultEl.innerText = data.message;
+      }
+      if(data.status === "success"){
+        document.getElementById("key").value = "";
+        document.getElementById("name").value = "";
+        document.getElementById("number").value = "";
+      }
+  </script>
 </body>
 </html>
