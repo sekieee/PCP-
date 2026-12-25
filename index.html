@@ -41,22 +41,23 @@
   
   <code class = "hi">
   <p>今日の出席コード</p>
-  <input type="password"; id="key">
+  <input type="password" id="key">
     </code>
   <code class = "hi">
-  <button id="submit"; onclick="senddata()">送信</button>
+  <button id="submit" onclick="senddata()">送信</button>
+    <p id="result"></p>
   </code>
 
   <script>
     function senddata() {
-      const url="https://script.google.com/u/0/home/projects/1lv2cuO5O5z-eScBtpHA-4D0DG_cMDymtV5CQId2tTYrV1seelq6vcDhw/edit";
+      const url="https://script.google.com/macros/s/AKfycbzEWw-Pw9a-ylECOmh06SfPeg74W3PwLKh7W5YPYsw2Vw7CU0AlZK8_Meij-dUkWCJ1/exec";
       const number = document.getElmentById("number").value;
       const name = document.getElementById("name").value;
       const key = document.getElementById("key").value;
-      const result = document.getElementById("result").value;
+      const resultEl = document.getElementById("result");
       const submit = document.getElementById("submit").value;
 
-      if(!key && !name && !number)
+      if(!key || !name || !number)
       {
         submit.disabled = true;
     }
@@ -64,6 +65,7 @@
       fetch(url, {
         method: "POST" , body: JSON.stringly({key: key, number: number, name: name})
       }
+      .then(response => response.json())
       .then(data => {
         resultEl.innerText = data.message;
       }
@@ -71,6 +73,7 @@
         document.getElementById("key").value = "";
         document.getElementById("name").value = "";
         document.getElementById("number").value = "";
+        submit.disabled = false;
       }
   </script>
 </body>
