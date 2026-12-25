@@ -65,54 +65,9 @@
   <p id="result"></p>
 
   <script>
-    async function senddata() {
-      const url = "https://script.google.com/macros/s/AKfycbwQ-QUql1forupLSVxT0oqttro63x4u6t7MtGi8gHQF3TeeB_ID-F8yWuvHu_-h0jNO/exec;
-
-      const number = document.getElementById("number").value;
-      const name = document.getElementById("name").value;
-      const key = document.getElementById("key").value;
-
-      const resultEl = document.getElementById("result");
-      const submit = document.getElementById("submit");
-
-      if (!key || !name || !number) {
-        resultEl.innerText = "すべての項目を入力してください";
-        return;
-      }
-
-      submit.disabled = true;
-      resultEl.innerText = "送信中...";
-
-      try {
-        const response = await fetch(url, {
-  method: "POST",
-  headers: {
-    "Content-Type": "text/plain;charset=utf-8"
-  },
-  body: JSON.stringify({
-    key: key,
-    number: number,
-    name: name
-  })
-});
-
-        const data = await response.json();
-
-        resultEl.innerText = data.message;
-
-        if (data.status === "success") {
-          document.getElementById("key").value = "";
-          document.getElementById("name").value = "";
-          document.getElementById("number").value = "";
-        }
-
-      } catch (error) {
-        resultEl.innerText = "送信に失敗しました";
-        console.error(error);
-      } finally {
-        submit.disabled = false;
-      }
-    }
+    function senddata() {
+  alert("JavaScriptは正常に動いています！");
+}
   </script>
 </body>
 </html>
